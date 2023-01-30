@@ -14,7 +14,7 @@
 
 기술 스택
 - [Java DA]()
-- [RabbitMQ]()  
-- [Docker](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Commit-%EC%BB%A8%EB%B2%A4%EC%85%98)  
-- [SSE](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Commit-%EC%BB%A8%EB%B2%A4%EC%85%98)  
-- [MinIO](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Commit-%EC%BB%A8%EB%B2%A4%EC%85%98)  
+- [RabbitMQ]()
+- [Docker]()
+- [SSE]()
+- [MinIO]()
