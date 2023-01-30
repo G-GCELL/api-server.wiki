@@ -9,3 +9,16 @@
 - [MR 작성 가이드](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/MR-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
 - [Coding 컨벤션](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%BD%94%EB%94%A9-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [Commit 컨벤션](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Commit-%EC%BB%A8%EB%B2%A4%EC%85%98)
+
+---
+
+<details>  
+  <summary>[기술 스택]</summary>
+  <div markdown="1">
+  - [Java DA]()
+  - [RabbitMQ]()
+  - [Docker]()
+  - [SSE]()
+  - [MinIO]()
+  </div>
+  </details>
