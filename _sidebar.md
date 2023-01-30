@@ -30,4 +30,4 @@
 - [⛏ RabbitMQ]()
 - [🐳 Docker]()
 - [🔧 SSE](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/SSE-%EC%A0%95%EB%A6%AC)
-- [🧱 MinIO]()
+- [🧱 MinIO](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/MinIO)
