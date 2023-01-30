@@ -1,6 +1,6 @@
 # v0.1
 
-### 공통 Response Body
+#### 공통 Response Body
 | Field | Type | Description |
 | ------ | ------ | ------ |
 | success | Boolean | 요청 성공 여부 |
