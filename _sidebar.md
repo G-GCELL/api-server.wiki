@@ -13,9 +13,9 @@
 ---
 
 <details>  
-  <summary>[기술 스택]</summary>
+  <summary>기술 스택</summary>
   <div markdown="1">
-  - [Java DA]()
+  - [Java DA](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Commit-%EC%BB%A8%EB%B2%A4%EC%85%98)
   - [RabbitMQ]()
   - [Docker]()
   - [SSE]()
