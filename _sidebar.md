@@ -26,7 +26,7 @@
 ---
 
 🛠 기술 스택
-- [🔨 Java DA]()
+- [🔨 Java DA](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%B2%98%EB%A6%AC)
 - [⛏ RabbitMQ]()
 - [🐳 Docker]()
 - [🔧 SSE]()
