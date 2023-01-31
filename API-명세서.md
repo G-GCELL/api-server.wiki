@@ -61,7 +61,7 @@ Authorization : Bearer <token>
 ## 엑셀 파일 목록 조회
 #### Request URI
 ```
-GET HOST/excels/
+GET HOST/excels
 ```
 
 #### Request Header
