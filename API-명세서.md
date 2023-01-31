@@ -1,30 +1,36 @@
 # v0.1
 
 #### 공통 Response Body
+
 | Field | Type | Description |
-| ------ | ------ | ------ |
+|-------|------|-------------|
 | success | Boolean | 요청 성공 여부 |
 | response | Object | 응답 데이터 |
 | error | Object | 요청 실패 시 에러 메시지 및 에러 코드 |
 
 ## 엑셀 파일 생성
+
 #### Request URI
+
 ```
 POST HOST/excels
 ```
 
 #### Request Header
+
 ```
 Authorization : Bearer <token>
 ```
 
 #### Request Body
+
 | Field | Type | Description |
-| ------ | ------ | ------ |
+|-------|------|-------------|
 | fileName | String | 파일 이름 |
 | conditions | String | 사용자가 요청한 엑셀 데이터 조건 |
 
 #### Example Response
+
 ```
 {
   "success" : true,
@@ -34,47 +40,53 @@ Authorization : Bearer <token>
 ```
 
 ## 엑셀 파일 다운로드
+
 #### Request URI
+
 ```
 GET HOST/excels/{id}
 ```
 
 #### Request Header
+
 ```
 Authorization : Bearer <token>
 ```
 
 #### Path Variable
+
 | Variable | Type | Description |
-| ------ | ------ | ------ |
+|----------|------|-------------|
 | id | Long | 사용자-파일 ID |
 
 #### Example Response
+
 ```
-{
-  "success" : true,
-  "response" : Byte[],
-  "error" : null
-}
+Byte[](엑셀 파일)
 ```
 
 ## 엑셀 파일 목록 조회(요구사항 추가로 수정 중)
+
 #### Request URI
+
 ```
 GET HOST/excels
 ```
 
 #### Request Header
+
 ```
 Authorization : Bearer <token>
 ```
 
 #### Query Parameter
+
 | Parameter | Type | Description |
-| ------ | ------ | ------ |
-| | |  |
+|-----------|------|-------------|
+|  |  |  |
 
 #### Example Response
+
 ```
 {
   "success" : true,
@@ -90,32 +102,38 @@ Authorization : Bearer <token>
 ```
 
 ## 엑셀 파일 이름 변경
+
 #### Request URI
+
 ```
-PATCH HOST/excels/{fileName}
+PATCH HOST/excels/{id}
 ```
 
 #### Request Header
+
 ```
 Authorization : Bearer <token>
 ```
 
 #### Path Variable
+
 | Variable | Type | Description |
-| ------ | ------ | ------ |
-| fileName | String | 기존 엑셀 파일 이름 |
+|----------|------|-------------|
+| id | Long | 사용자-파일 ID |
 
 #### Request Body
+
 | Field | Type | Description |
-| ------ | ------ | ------ |
+|-------|------|-------------|
 | fileName | String | 변경하려는 파일 이름 |
 
-
 #### Example Response
+
 ```
 {
   "success" : true,
   "response" : {
+           "id" : Long,
            "fileName" : String,
            "is_deleted" : Boolean,
            "created_at" : Datetime
@@ -125,22 +143,27 @@ Authorization : Bearer <token>
 ```
 
 ## 엑셀 파일 삭제
+
 #### Request URI
+
 ```
-DELETE HOST/excels/{fileName}
+DELETE HOST/excels/{id}
 ```
 
 #### Request Header
+
 ```
 Authorization : Bearer <token>
 ```
 
 #### Path Variable
+
 | Variable | Type | Description |
-| ------ | ------ | ------ |
-| fileName | String | 삭제하려는 엑셀 파일 이름 |
+|----------|------|-------------|
+| id | Long | 사용자-파일 ID |
 
 #### Example Response
+
 ```
 {
   "success" : true,
@@ -150,19 +173,23 @@ Authorization : Bearer <token>
 ```
 
 ## 회원가입
+
 #### Request URI
+
 ```
 POST HOST/users
 ```
 
 #### Request Body
+
 | Field | Type | Description |
-| ------ | ------ | ------ |
+|-------|------|-------------|
 | email | String | 사용자 이메일 |
 | password | String | 사용자 비밀번호 |
 | name | String | 사용자 이름 |
 
 #### Example Response
+
 ```
 {
   "success" : true,
@@ -172,18 +199,22 @@ POST HOST/users
 ```
 
 ## 로그인
+
 #### Request URI
+
 ```
 POST HOST/users/auth
 ```
 
 #### Request Body
+
 | Field | Type | Description |
-| ------ | ------ | ------ |
+|-------|------|-------------|
 | email | String | 사용자 이메일 |
 | password | String | 사용자 비밀번호 |
 
 #### Example Response
+
 ```
 {
   "success" : true,
