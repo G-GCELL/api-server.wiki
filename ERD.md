@@ -1,1 +1,1 @@
-![GCELL](/uploads/ef38c54c01e8f68401c58096919cad74/GCELL.png)
+![GCELL](/uploads/2e80c66ebefcf8f9c4a4218a4663886c/GCELL.png) 
