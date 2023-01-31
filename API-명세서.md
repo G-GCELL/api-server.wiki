@@ -36,7 +36,7 @@ Authorization : Bearer <token>
 ## 엑셀 파일 다운로드
 #### Request URI
 ```
-GET HOST/excels/{fileName}
+GET HOST/excels/{id}
 ```
 
 #### Request Header
@@ -47,7 +47,7 @@ Authorization : Bearer <token>
 #### Path Variable
 | Variable | Type | Description |
 | ------ | ------ | ------ |
-| fileName | String | 파일 이름 |
+| id | Long | 사용자-파일 ID |
 
 #### Example Response
 ```
@@ -69,10 +69,10 @@ GET HOST/excels
 Authorization : Bearer <token>
 ```
 
-#### Path Variable
-| Variable | Type | Description |
+#### Query Parameter
+| Parameter | Type | Description |
 | ------ | ------ | ------ |
-|  | | |
+| | |  |
 
 #### Example Response
 ```
