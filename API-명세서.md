@@ -81,9 +81,15 @@ Authorization : Bearer <token>
 
 #### Query Parameter
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-|  |  |  |
+| Parameter | Description |
+|-----------|-------------|
+| inId | 파일 ID(in) |
+| notId | 파일 ID(not-in) |
+| equalName | 파일 이름(equal) |
+| likeName | 파일 이름(like) |
+| minCreatedAt | 파일 생성 일자(min) |
+| maxCreatedAt | 파일 생성 일자(max) |
+| isDelete | 파일 삭제 여부 |
 
 #### Example Response
 
