@@ -65,7 +65,7 @@ Authorization : Bearer <token>
 Byte[](엑셀 파일)
 ```
 
-## 엑셀 파일 목록 조회(요구사항 추가로 수정 중)
+## 엑셀 파일 목록 조회
 
 #### Request URI
 
@@ -98,6 +98,7 @@ Authorization : Bearer <token>
   "success" : true,
   "response" : [
             {
+               "id" : Long,
                "fileName" : String,
                "is_deleted" : Boolean,
                "created_at" : Datetime
