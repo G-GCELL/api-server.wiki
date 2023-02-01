@@ -23,3 +23,6 @@
 > 추가로 공유 또는 논의할 내용
 @팀원 태그
 ```
+
+## 참고사항
+[테스트 커버리지](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EC%A0%95%EB%A6%AC)
