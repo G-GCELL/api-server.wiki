@@ -96,7 +96,7 @@ Authorization : Bearer <token>
 | likeName | 파일 이름(like) |
 | minCreatedAt | 파일 생성 일자(min) |
 | maxCreatedAt | 파일 생성 일자(max) |
-| isDelete | 파일 삭제 여부 |
+| isDeleted | 파일 삭제 여부 |
 
 #### Example Response
 
