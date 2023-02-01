@@ -30,7 +30,7 @@
 :tools: 기술 스택
 
 - [:hammer: Java DA](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Java-DA)
-- [:rabbit2: RabbitMQ vs Kafka](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/RabbitMQ)
+- [:rabbit2: RabbitMQ vs Kafka](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/RabbitMQ-vs-Kafka)
 - [:bar_chart: Java FastExcel](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Java-FastExcel)
 - [:wrench: SSE](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/SSE-%EC%A0%95%EB%A6%AC)
 - [:whale: Docker](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Docker)
