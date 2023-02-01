@@ -27,14 +27,21 @@ Authorization : Bearer <token>
 | Field | Type | Description |
 |-------|------|-------------|
 | fileName | String | 파일 이름 |
-| conditions | String | 사용자가 요청한 엑셀 데이터 조건 |
+| inAccountId | String[ ] | 사용자 계정 ID |
+| notAccountId | String[ ] | 사용자 계정 ID |
+| inProductCode | String[ ] | 상품 코드 |
+| notProductCode | String[ ] | 상품 코드 |
+| startDate | Datetime | 시작 일자 |
+| endDate | Datetime | 종료 일자 |
+| costMin | String | 비용 |
+| costMax | String | 비용 |
 
 #### Example Response
 
 ```
 {
   "success" : true,
-  "response" : "HOST/excels/:fileName",
+  "response" : "HOST/excels/:id",
   "error" : null
 }
 ```
