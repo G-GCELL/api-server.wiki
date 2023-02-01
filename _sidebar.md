@@ -1,35 +1,38 @@
-[🏠 Home](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Home)
+[:house: Home](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Home)
 
 ---
 
-[⚙ 개발 환경](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
+[:gear: 개발 환경](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
 
 ---
 
-📚 설계 문서
-- [📃 요구사항 명세서](https://docs.google.com/spreadsheets/d/1sZms-CoKpyDvryc4lnpZ8AOscWJm_DpzByNb-fUxKpM/edit?usp=sharing)
-- [📑 시스템 아키텍처](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
-- [📋 API 명세서](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/API-%EB%AA%85%EC%84%B8%EC%84%9C)
+:books: 설계 문서
+
+- [:page_with_curl: 요구사항 명세서](https://docs.google.com/spreadsheets/d/1sZms-CoKpyDvryc4lnpZ8AOscWJm_DpzByNb-fUxKpM/edit?usp=sharing)
+- [:bookmark_tabs: 시스템 아키텍처](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
+- [:clipboard: API 명세서](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/API-%EB%AA%85%EC%84%B8%EC%84%9C)
 - [🧾 시퀀스 다이어그램](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%8B%9C%ED%80%80%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8)
-- [💾 ERD](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/ERD)
+- [:floppy_disk: ERD](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/ERD)
 
 ---
 
-📢 팀 컨벤션
-- [📕 Issue 작성 가이드](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Issue-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
-- [📗 MR 작성 가이드](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/MR-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
-- [📘 Coding 컨벤션](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Coding-%EC%BB%A8%EB%B2%A4%EC%85%98)
-- [📙 Commit 컨벤션](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Commit-%EC%BB%A8%EB%B2%A4%EC%85%98)
-- [🌳 Branch 전략](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Branch-%EC%A0%84%EB%9E%B5)
-- [📁 디렉토리 구조](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC-%EA%B5%AC%EC%A1%B0)
+:loudspeaker: 팀 컨벤션
+
+- [:closed_book: Issue 작성 가이드](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Issue-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
+- [:green_book: MR 작성 가이드](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/MR-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
+- [:blue_book: Coding 컨벤션](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Coding-%EC%BB%A8%EB%B2%A4%EC%85%98)
+- [:orange_book: Commit 컨벤션](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Commit-%EC%BB%A8%EB%B2%A4%EC%85%98)
+- [:deciduous_tree: Branch 전략](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Branch-%EC%A0%84%EB%9E%B5)
+- [:file_folder: 디렉토리 구조](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC-%EA%B5%AC%EC%A1%B0)
 
 ---
 
-🛠 기술 스택
-- [🔨 Java DA](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Java-DA)
-- [🐇 RabbitMQ vs Kafka](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/RabbitMQ)
-- [📊 Java FastExcel](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Java-FastExcel)
-- [🔧 SSE](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/SSE-%EC%A0%95%EB%A6%AC)
-- [🐳 Docker](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Docker)
+:tools: 기술 스택
+
+- [:hammer: Java DA](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Java-DA)
+- [:rabbit2: RabbitMQ vs Kafka](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/RabbitMQ)
+- [:bar_chart: Java FastExcel](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Java-FastExcel)
+- [:wrench: SSE](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/SSE-%EC%A0%95%EB%A6%AC)
+- [:whale: Docker](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Docker)
 - [🧱 MinIO](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/MinIO)
-
+- <span dir="">🔍</span> [JaCoCo](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BB%A4%EB%B2%84%EB%A6%AC%EC%A7%80-%EC%A0%95%EB%A6%AC)
