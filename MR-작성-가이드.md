@@ -1,4 +1,11 @@
-## MR Rule
+## MR Rules
+### MR Check
+**Gitlab CI에서 MR 생성할 때 검사 자동화**
+> 아래 항목을 만족하지 못하면 `merge` 비활성화
+1. Coding 컨벤션
+2. 테스트 실행 결과(Success or Fail)
+3. 테스트 커버리지
+
 > 코드 리뷰를 충분히 진행하고 문제가 없다면 `merge approved`
 - `feat branch` ➡ `dev branch`
   - 팀원 모두의 `merge approved`가 남겨진다면 `merge`
@@ -19,8 +26,8 @@
 - 상세 내용2
 
 ## 📢 코멘트
+- 추가로 공유 또는 논의할 내용
 
-> 추가로 공유 또는 논의할 내용
 @팀원 태그
 ```
 
