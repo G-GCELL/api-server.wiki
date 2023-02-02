@@ -17,7 +17,7 @@ public class TestController {
         return this.check()? ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build() : ResponseEntity.ok().build();
     }
 
-		// 5분 단위로 1분간 장애가 발생!
+    // 5분 단위로 1분간 장애가 발생!
     private boolean check(){
         LocalDateTime now = LocalDateTime.now();
         int minute = now.getMinute();
