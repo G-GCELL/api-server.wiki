@@ -5,4 +5,7 @@
 > 또한 대량의 데이터를 집계하고 **비동기적으로 Excel 파일을 다운로드** 할 수 있도록 기능을 개선한다.
 
 ## 2. 프로젝트 일정
+### 프로젝트 마일스톤
+👉 [마일스톤](https://mentoring-gitlab.gabia.com/groups/mentee/mentee_2023.01/team/weat/-/milestones)
+
 ![timeline](/uploads/254bac54052f93cefe72cab871eb5e2d/timeline.PNG)
