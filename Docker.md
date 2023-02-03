@@ -1,2 +1,1 @@
-_작성 중..._
-- [Docker Compose Health-Check & Auto Restart](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Docker-Compose%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-Container-Health-Check%EC%99%80-Container-%EC%9E%90%EB%8F%99-%EC%9E%AC%EC%8B%9C%EC%9E%91)
+### 👉 [Docker Compose Health-Check & Auto Restart](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Docker-Compose%EB%A5%BC-%ED%99%9C%EC%9A%A9%ED%95%9C-Container-Health-Check%EC%99%80-Container-%EC%9E%90%EB%8F%99-%EC%9E%AC%EC%8B%9C%EC%9E%91)
