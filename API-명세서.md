@@ -101,8 +101,7 @@ Authorization : Bearer <token>
 | isDeleted | 파일 삭제 여부 |
 | page | 페이지 오프셋 |
 | size | 페이지 당 데이터 개수 |
-| sort | 정렬 기준 컬럼 |
-| direction | 정렬 방향 |
+| sort | 정렬 기준 컬럼, 방향 |
 
 #### Example Response
 
