@@ -43,7 +43,7 @@
 
 ---
 
-[📝 **회의록**]()
+[📝 **회의록**](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%ED%9A%8C%EC%9D%98%EB%A1%9D)
 - <details>  
   <summary>프로젝트 1주차</summary>
   <div markdown="1">
