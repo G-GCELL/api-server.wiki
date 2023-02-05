@@ -58,7 +58,7 @@
   <summary>프로젝트 2주차</summary>
   <div markdown="1">
 
-  - [01/25]()
+  - [01/25](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/01%EC%9B%94-25%EC%9D%BC)
   </div>
   </details>
 
