@@ -66,7 +66,7 @@
   <summary>프로젝트 3주차</summary>
   <div markdown="1">
 
-  - [01/30]()
+  - [01/30](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/01%EC%9B%94-30%EC%9D%BC)
   - [02/01]()
   - [02/02]()
   - [02/03]()
