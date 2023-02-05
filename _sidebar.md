@@ -1,12 +1,12 @@
-[🏠 Home](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Home)
+[🏠 **Home**](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Home)
 
 ---
 
-[⚙ 개발 환경](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
+[⚙ **개발 환경**](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD)
 
 ---
 
-[📚 설계 문서](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
+[📚 **설계 문서**](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%84%A4%EA%B3%84-%EB%AC%B8%EC%84%9C)
 
 - [📃 요구사항 명세서](https://docs.google.com/spreadsheets/d/1sZms-CoKpyDvryc4lnpZ8AOscWJm_DpzByNb-fUxKpM/edit?usp=sharing)
 - [📑 시스템 아키텍처](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
@@ -16,7 +16,7 @@
 
 ---
 
-[📢 팀 컨벤션](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%ED%8C%80-%EC%BB%A8%EB%B2%A4%EC%85%98)
+[📢 **팀 컨벤션**](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%ED%8C%80-%EC%BB%A8%EB%B2%A4%EC%85%98)
 
 - [📕 Issue 작성 가이드](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Issue-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
 - [📗 MR 작성 가이드](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/MR-%EC%9E%91%EC%84%B1-%EA%B0%80%EC%9D%B4%EB%93%9C)
@@ -27,7 +27,7 @@
 
 ---
 
-[🛠 기술 스택](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+[🛠 **기술 스택**](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
 
 - [🔨 Java DA](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Java-DA)
 - [🐇 RabbitMQ vs Kafka](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/RabbitMQ-vs-Kafka)
@@ -39,4 +39,36 @@
 - [🎫 Gitlab CI ](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EA%B9%83%EB%9E%A9-ci)
 ---
 
-[🎯 트러블 슈팅](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%F0%9F%8E%AF-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
+[🎯 **트러블 슈팅**](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%F0%9F%8E%AF-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
+
+---
+
+[📝 **회의록**]()
+- <details>  
+  <summary>프로젝트 1주차</summary>
+  <div markdown="1">
+
+  - [01/18]()
+  - [01/19]()
+  - [01/20]()
+  </div>
+  </details>
+
+- <details>  
+  <summary>프로젝트 2주차</summary>
+  <div markdown="1">
+
+  - [01/25]()
+  </div>
+  </details>
+
+- <details>  
+  <summary>프로젝트 3주차</summary>
+  <div markdown="1">
+
+  - [01/30]()
+  - [02/01]()
+  - [02/02]()
+  - [02/03]()
+  </div>
+  </details>
