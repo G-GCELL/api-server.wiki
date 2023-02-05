@@ -49,7 +49,7 @@
   <div markdown="1">
 
   - [01/18](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/01/01%EC%9B%94-18%EC%9D%BC)
-  - [01/19]()
+  - [01/19](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/01%EC%9B%94-19%EC%9D%BC)
   - [01/20]()
   </div>
   </details>
