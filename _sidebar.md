@@ -24,6 +24,7 @@
 - [📙 Commit 컨벤션](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Commit-%EC%BB%A8%EB%B2%A4%EC%85%98)
 - [🌳 Branch 전략](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Branch-%EC%A0%84%EB%9E%B5)
 - [📁 디렉토리 구조](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC-%EA%B5%AC%EC%A1%B0)
+- [🚫 Status 규칙](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/CustomStatus-%EA%B7%9C%EC%B9%99)
 
 ---
 
