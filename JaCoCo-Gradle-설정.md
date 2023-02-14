@@ -8,7 +8,8 @@ Spring Boot 프로젝트를 생성하고 이전에 Toby가 공유한 [JaCoCo Gra
 ![image](/uploads/2c8027cdc781b0021140995ed270ddc5/image.png)
 
 ## 원인
-> **Unsupported class file major version 61**
+> `Unsupported class file major version 61`
+
 해당 에러 메시지는 로드 하려고 시도하고 있는 클래스 파일이 자바 17 혹은 그 이상의 버전에서 컴파일이 되었으며, 자바 17 이상에서만 사용 될 수 있을 때 발생한다고 합니다.
 
 검색을 해보니 보통 **Gradle과 JDK 버전이 맞지 않아 발생하는 에러**라고 하며, 대부분 JDK 11로 다운그레이드 하여 해결하는 걸 확인했습니다.
