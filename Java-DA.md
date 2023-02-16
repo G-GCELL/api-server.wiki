@@ -2,3 +2,4 @@
 ### 👉 [apache POI vs Fastexcel](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Java-FastExcel)
 ### 👉 [최적의 스레드 개수는?](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%B5%9C%EC%A0%81%EC%9D%98-%EC%8A%A4%EB%A0%88%EB%93%9C-%EA%B0%9C%EC%88%98%EB%8A%94%3F)       
 ### 👉 [최적의 스레드 개수는?(2)](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/%EC%B5%9C%EC%A0%81%EC%9D%98-%EC%8A%A4%EB%A0%88%EB%93%9C-%EA%B0%9C%EC%88%98%EB%8A%94%3F(2GB-%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%97%90%EC%84%9C..))
+### 👉 [Csv파일 DB에 저장하기](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Csv-Parsing)
