@@ -98,3 +98,44 @@ JVM Max Heap Size - **2048MB**
 다수의 서버 인스턴스에 대한 측정도 진행할 예정입니다. 
 
 <br/><br/><br/>
+
+### ‼ 추가
+
+<br/>
+
+**FastExcel**을 활용하여 엑셀 파일을 작성할 경우,     
+
+각 **WorkSheet**의 `flush()` 와 `finish()` 함수 호출이 가능한 것을 확인하였습니다.
+
+<br/><br/>
+
+해당 부분을 추가하여 ExcelWriter를 수정하였고,
+
+```java
+...
+if (rowCount % MAX_ROWS == 0) {
+    worksheet.finish();
+    worksheet = setSheetWithHeader(workbook, columnNames, sheetIndex++);
+}
+...
+if (rowCount % FLUSH_UNIT == 0) {
+    worksheet.flush();
+}
+...
+```
+
+최대 요청으로 **동시에 10개의 스레드**가 문제 없이 수행 되는 것을 확인하였습니다!!     
+**(MaxHeapSize: 1024MB)**
+
+<br/>
+
+- **CPU**
+
+![cpu(af)](https://user-images.githubusercontent.com/55526071/220028209-d8edde3c-ccb2-4fb4-8ce5-b10c347a2b5f.PNG)
+
+<br/>
+
+- **Memory**
+
+![memory(af)](https://user-images.githubusercontent.com/55526071/220028215-577409f7-aa86-40d9-9864-6a3e0c46f616.PNG)
+
