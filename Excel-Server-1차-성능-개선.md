@@ -71,8 +71,8 @@ while (resultSet.next()) {
 
 진행률 측정을 위한 **Count** 쿼리의 응답 속도 향상을 위해 **DB Index**를 적용하였음.
 
-`create index IDXsmupuxui2c5symgnwdqkhckks on excel_data (account_id, start_date, end_date, product_code);`
-`create index IDXr1efl72rdaxu05tpwvycxsenp on excel_data (account_id, start_date, end_date, cost);`    
+`create index IDXsmupuxui2c5symgnwdqkhckks on excel_data (account_id, start_date, end_date, product_code);`      
+`create index IDXr1efl72rdaxu05tpwvycxsenp on excel_data (account_id, start_date, end_date, cost);`      
 `create index IDX9ieq563i28hsrg26lt0fes46s on excel_data (account_id, start_date, end_date, product_code, cost);`
 
 기존 엑셀 파일 **생성 과정에서 40% 이상의 비중**을 차지하던 **Count** 쿼리 수행 시간을 **효과적으로 감소** 시켰음
