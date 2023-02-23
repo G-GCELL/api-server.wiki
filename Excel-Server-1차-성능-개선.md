@@ -101,9 +101,29 @@ JVM Max Heap Size - **1024MB**
 
 <br/>
 
-Heap 사용량 감소 (요청 스레드 1개 및 5개)
+`flush()` 및 `finish()` 사용 전 Heap 사용량 및 CPU 점유율 (요청 스레드 1개, 5개)
+
+- **cpu**
+
+![no-flush(cpu)](https://user-images.githubusercontent.com/55526071/220800729-52d11203-904c-409b-9834-1ffab7bd1a55.PNG)
+
+- **memory**
+
+![no-flush(memory)](https://user-images.githubusercontent.com/55526071/220800730-37ea50dc-bd61-42c9-a954-a88118749a1b.PNG)
+
+<br/><br/>
+
+---
+
+<br/><br/>
+
+`flush()` 및 `finish()` 사용 후 Heap 사용량 감소 (요청 스레드 1개, 5개)
+
+- **cpu**
 
 ![flush(cpu)](https://user-images.githubusercontent.com/55526071/220797144-a0a22766-a7bf-4e92-8755-c9173749f1f0.PNG)
+
+- **memory**
 
 ![flush(memory)](https://user-images.githubusercontent.com/55526071/220797147-6f677861-1dab-4cb1-941e-6d8026a12e37.PNG)
 
