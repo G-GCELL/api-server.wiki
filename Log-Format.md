@@ -31,18 +31,23 @@
 
 - Format
 
+
+
 ```
-전송 성공) [{SERVER_NAME}] {LOCAL_DATE_TIME} [{TRACE_ID}] ({EXCHANGE}) -----> ({QUEUE_NAME}), input: {DTO}
-전송 실패) [{SERVER_NAME}] {LOCAL_DATE_TIME} [{TRACE_ID}] ({EXCHANGE}) --X--> ({QUEUE_NAME}), cause: {EXCEPTION_NAME}, message: {MESSAGE}, input: {DTO}
-수신 완료) [{SERVER_NAME}] {LOCAL_DATE_TIME} [{TRACE_ID}] ({EXCHANGE}) -----> ({QUEUE_NAME}), input: {DTO}
-작업 완료) [{SERVER_NAME}] {LOCAL_DATE_TIME} [{TRACE_ID}] type: {TYPE_NAME}, times-{TIME}
+// Producer
+[{SERVER_NAME}] {LOCAL_DATE_TIME} [{TRACE_ID}] -----> ({EXCHANGE}) input: {DTO}
+
+// Consumer
+[{SERVER_NAME}] {LOCAL_DATE_TIME} [{TRACE_ID}] ({QUEUE_NAME}) -----> input: {DTO}
 ```
 
 - Example
 
 ```
-[API-SERVER-1] 2023-02-13T10:16:13.381+09:00 [ad17fe] (gcell) -----> (gcell.create_request), input: { fileName : null }
-[API-SERVER-1] 2023-02-13T10:16:13.381+09:00 [ad17fe] (gcell) --X--> (gcell.create_request), cause: IOException, message: "ioException_message", input: { fileName : null }
-[EXCEL-SERVER-1] 2023-02-13T10:16:13.381+09:00 [ad17fe] (gcell) -----> (gcell.create_request), { fileName : null }
-[EXCEL-SERVER-1] 2023-02-13T10:16:13.381+09:00 [ad17fe] type: CREATE_EXCEL, times-11000ms
+// Producer
+[EXCEL-SERVER-1] 2023-02-23T09:05:35.903213600 [cIPOjDO] -----> (gcell.fanout.file-create-progress) input: {message : {"message":{"memberId":1,"messageType":"FILE_CREATION_COMPLETE","memberFileName":"43335252-1a30-4c54-9692-04bbb4050054.xlsx","progressRate":null},"traceId":"cIPOjDO"}}
+
+// Consumer
+[EXCEL-SERVER-1] 2023-02-23T09:30:15.465383100 [peNNHou] (file-create-request) -----> input: {message : {"message":{"memberId":1,"fileName":"334d71fb-21bb-4e78-ab23-5471dc648ebe.xlsx","columnNames":["account_id","start_date","end_date","product_code","cost"],"inAccountId":["732994"],"notAccountId":null,"inProductCode":["amazonS3"],"notProductCode":null,"startDateMin":[2022,1,1,0,0],"startDateMax":[2022,12,31,0,0],"endDateMin":[2022,1,1,0,0],"endDateMax":[2022,12,31,0,0],"costMin":0,"costMax":99},"traceId":"peNNHou"}, channel : Cached Rabbit Channel: PublisherCallbackChannelImpl: AMQChannel(amqp://guest@127.0.0.1:5672/,3), conn: Proxy@1a916120 Shared Rabbit Connection: SimpleConnection@2472ba04 [delegate=amqp://guest@127.0.0.1:5672/, localPort=51349], tag : 3}
+
 ```
