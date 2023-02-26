@@ -1,15 +1,19 @@
 ### 사용하게된 배경
 ---
-파일 목록 조회에 있어 검색어, 조건, 정렬 등 사용자의 요구에 따라 다양한 경우의 수가 나온다. 이 모든 경우의 수를 조건 별로 개발하게 된다면 쉽지 않을 것이고, 요구사항 변경에 따른 유지보수도 어려울 것이다. 
+파일 목록 조회에 있어 검색어, 조건, 정렬 등 사용자의 요구에 따라 다양한 경우의 수가 나온다. 이 모든 경우의 수를 조건 별로 개발하게 된다면 쉽지 않을 것이고, 요구사항 변경에 따른 유지보수도 어려울 것입니다. 
 
-QueryDSL은 자바 코드로 쿼리를 작성할 수 있도록 도와주는 오픈소스 프로젝트이다. 직접 쿼리를 작성해야하는 JPQL은 컴파일 시점에 잘못된 문법을 잡을 수 없지만, QueryDSL은 컴파일 시점에 문법 오류를 잡을 수 있고, 객체의 Null값에 따른 쿼리를 자동으로 생성해주어 조금 더 객체중심적인 코드를 짤 수 있다고 생각한다.
+QueryDSL은 자바 코드로 쿼리를 작성할 수 있도록 도와주는 오픈소스 프로젝트입니다. 직접 쿼리를 작성해야하는 JPQL은 컴파일 시점에 잘못된 문법을 잡을 수 없지만, QueryDSL은 컴파일 시점에 문법 오류를 잡을 수 있고, 객체의 Null값에 따른 쿼리를 자동으로 생성해주어 조금 더 객체중심적인 코드를 짤 수 있다고 생각합니다.
 
 ### 설정
 ---
-Spring boot 3.0 이상 버전은 QueryDSL 5.0 버전을 사용해야 한다. 따라서 다음 블로그를 참고하여 설정하였다.
+Spring boot 3.0 이상 버전은 QueryDSL 5.0 버전을 사용해야 하기 때문에, 다음 블로그를 참고하여 설정하였습니다.
 > https://sharplee7.tistory.com/7
+<br>
 
-기존에 JPA를 사용하고 있었기에 Repository 계층에서 JPA Repository와 QueryDSL Repository를 만들면 Service계층에서 2개의 Repository를 주입받아야 한다는 문제가 있습니다. 이는 스프링 공식문서에도 나와있는 
-
-
+기존에 JPA를 사용하고 있었기에 Repository 계층에서 JPA Repository와 QueryDSL Repository를 만들면 Service계층에서 2개의 Repository를 주입받아야 한다는 문제가 있습니다. 이는 스프링 공식문서에도 나와있는 방법으로 해결하였습니다. `CustomRepository` 인터페이스를 구현한 `QueryDSL`의 구현체를 JPA Repository에서도 사용할 수 있는 방법입니다.
 > https://docs.spring.io/spring-data/jpa/docs/2.1.3.RELEASE/reference/html/#repositories.custom-implementations
+
+![스크린샷_2023-02-26_오후_3.48.34](/uploads/4ccfc6b5e1801c9d6c7ce6ad221e29af/스크린샷_2023-02-26_오후_3.48.34.png)
+
+
+
