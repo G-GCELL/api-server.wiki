@@ -129,4 +129,6 @@ JVM Max Heap Size - **1024MB**
 
 ![flush(memory)](https://user-images.githubusercontent.com/55526071/220797147-6f677861-1dab-4cb1-941e-6d8026a12e37.PNG)
 
+- 성능 최적화 후 **Cpu 사용률 13% 감소** 및 **Heap Memory 사용량 40%** 감소
+
 <br/><br/>
