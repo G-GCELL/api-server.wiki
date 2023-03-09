@@ -54,7 +54,7 @@
 
 ```
 
-## 4. Timer Log
+## 4. **Timer Log**
 
 - Format
 
