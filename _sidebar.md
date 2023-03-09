@@ -109,3 +109,11 @@
     - [03/02 위클리 미팅](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/03%EC%9B%94-02%EC%9D%BC-%EC%9C%84%ED%81%B4%EB%A6%AC-%EB%AF%B8%ED%8C%85)
   </div>
   </details>
+
+- <details>
+  <summary>프로젝트 8주차</summary>
+  <div markdown="1">
+
+    - [03/09 위클리 미팅](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/03/09-%EC%9C%84%ED%81%B4%EB%A6%AC-%EB%AF%B8%ED%8C%85(Aiden))
+  </div>
+  </details>
