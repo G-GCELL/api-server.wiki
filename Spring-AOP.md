@@ -21,16 +21,22 @@ AOP에서 **Weaving**은 비즈니스 로직의 핵심 기능 코드와 부가 �
 
 Weaving에는 대표적으로 **Compile-time** 방식, **Load-time** 방식, **Run-time** 방식이 존재한다.
 
-- **Compile-time Weaving**
-![image](/uploads/20910ff712f9df1d27f2718e6897002c/image.png)
+- **Compile-time Weaving**  
+- 
+![image](/uploads/20910ff712f9df1d27f2718e6897002c/image.png)  
+
 .java 소스 파일을 컴파일러를 통해 .class 로 컴파일하는 시점에 부가기능을 추가하는 방식이다. Weaving을 위해 기존 컴파일러가 아닌 전용 컴파일러를 사용해야한다.
 
-- **Load-time Weaving**
-![image](/uploads/2fcc44e8b885e6d25c29ab6b6db6c36b/image.png)
+- **Load-time Weaving**  
+
+![image](/uploads/2fcc44e8b885e6d25c29ab6b6db6c36b/image.png)  
+
 클래스 로더를 통해 클래스가 JVM에 로딩되는 시점에 클래스의 바이트 코드를 조작하여 부가 기능을 추가하는 방식이다. 자바를 실행할 때 특별한 옵션( java -javaagent )을 통해 클래스 로더 조작기를 지정해야 한다.
 
-- **Run-time weaving**
-![image](/uploads/781890fdaf67e4894ac256c675ec3e26/image.png)
+- **Run-time weaving**  
+
+![image](/uploads/781890fdaf67e4894ac256c675ec3e26/image.png)  
+
 런타임 시점, 즉 자바의 메인 ( main ) 메서드가 이미 실행된 이후에 자바 언어가 제공하는 범위 안에서 부가 기능을 적용하는 방식을 의미한다. 보통 Proxy를 통해 부가 기능을 적용하여 실제 대상 코드가 그대로 유지되지만, 메서드 실행에 대한 Join Point만 지원한다.
 
 |  | Compile-time | Load-time | Run-time |
@@ -109,7 +115,6 @@ Spring AOP에서는 동적으로 Proxy 객체를 생성하여 핵심 기능에 �
 Bean Post Processor는 Spring이 Bean Container에 등록할 목적으로 생성한 객체를 등록하기 직전에 조작하고 싶을 때 사용하는 기능이다. Bean Post Processor를 통해 Bean Container에 등록되는 Bean 객체를 조작할 수도 있고, 완전히 다른 객체로 교체하는 것도 가능하다.
 
 ![image](/uploads/6bafc145951afa60f9c17b787480ee69/image.png)
-
 Spring AOP에서는 사용자가 Target 객체를 Bean으로 등록하면 Bean Post Processor를 통해 실제 Target 객체 대신 부가 기능이 추가된 Proxy 객체로 교체하여 AOP를 구현한다. 
 
 ## 5. 용어 정리
