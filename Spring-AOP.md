@@ -22,7 +22,7 @@ AOP에서 **Weaving**은 비즈니스 로직의 핵심 기능 코드와 부가 �
 Weaving에는 대표적으로 **Compile-time** 방식, **Load-time** 방식, **Run-time** 방식이 존재한다.
 
 - **Compile-time Weaving**  
-- 
+
 ![image](/uploads/20910ff712f9df1d27f2718e6897002c/image.png)  
 
 .java 소스 파일을 컴파일러를 통해 .class 로 컴파일하는 시점에 부가기능을 추가하는 방식이다. Weaving을 위해 기존 컴파일러가 아닌 전용 컴파일러를 사용해야한다.
@@ -99,6 +99,7 @@ JDK 동적 프록시와 CGLIB는 각각의 특성에 따라 다른 상황에서 
 
 ## 4. Spring AOP 핵심 기술
 Spring AOP에서는 Bean으로 등록된 객체들 중 사용자가 지정한 Advisor(Advice + Point-cut) 에 따라 **Spring Proxy Factory**를 통해 Target에 대한 Proxy 객체를 생성하고 해당 객체를 **Bean Post Processor**를 통해 이미 등록된 Bean 객체와 교체하는 방식으로 AOP 를 구현한다.
+
 ![image](/uploads/cff5c2c5ccb0cd43d64eec9cbb57dccc/image.png)
 
 - **Spring Proxy Factory**
