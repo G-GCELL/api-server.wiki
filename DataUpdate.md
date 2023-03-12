@@ -57,3 +57,89 @@
 
 <br/>
 
+**csv**파일 크기가 **1GB**가 초과되는 경우도 있으므로,
+
+한 번에 메모리에 올려서 처리할 수 없습니다. 
+
+그러므로 스토리지 서버를 통해 **API**서버에서 **Excecl**서버로 전달하는 방식으로 구현하였습니다.
+
+<br/>
+
+1. `POST /api/dataset` 방식으로 **csv**파일과 삭제 대상 연월(`YearMonth`)을 전달합니다.
+
+![1](https://user-images.githubusercontent.com/55526071/224542349-900ec992-12d8-4ee2-849c-d78bb8f8ab0d.PNG)
+
+2. **API**서버는 스토리지 서버로 **csv**파일을 전송하고 이름과 삭제 연월을 메세지로 **Excel**서버로 전송합니다.
+- 위 과정에서 파일 이름에 현재 일월 시간을 추가합니다(`yyMMdd-HHmmss_{fileName}`) 
+
+<br/>
+
+3. **Excel**서버는 스토리지 서버로부터 **csv**파일을 임시 파일로 복사하고, 해당 파일을 읽으며 **DB**에 반영합니다.
+
+<br/>
+
+위 과정에서 중요한 부분은 **Excel Server로 메세지가 전달되는 부분이 SAC로 구현** 되어 있다는 것입니다.
+
+<br/>
+
+#### SAC란?
+
+**Single Active Consumer**의 줄임으로,
+
+여러 인스턴스 중 **하나의 컨슈머에게만 메세지를 전송**하는 방식입니다.
+
+![2](https://user-images.githubusercontent.com/55526071/224543204-df5592c9-f345-43f9-bd18-4eab645e5609.PNG)
+
+또한 통신하는 하나의 **컨슈머가 장애 상태**일 경우,
+
+**대기하고 있는 다른 컨슈머에게 메세지를 전송**하는 방식으로 동작합니다.
+
+![3](https://user-images.githubusercontent.com/55526071/224543286-088c4fa9-8a91-4ff3-8d33-f790aec44187.PNG)
+
+따라서 SAC 방식에 **메세지 처리 단위를 1개로 지정**함으로써 위에 명시한
+
+`업데이트에 필요한 3가지 조건`을 충족시킬 수 있게 됩니다.
+
+<br/>
+
+---
+
+### 📈 최적화
+
+<br/>
+
+- 직접 **connection**을 호출하고, `auto commit`을 끔으로써 **Transaction** 지정 및 `insert` 속도를 향상시킴.
+
+```java
+private Connection startTransaction() throws SQLException {
+	TransactionSynchronizationManager.initSynchronization();
+	Connection connection = DataSourceUtils.getConnection(dataSource);
+	connection.setAutoCommit(false);
+	return connection;
+}
+```
+
+<br/>
+
+- `inputStreamReader` + `BufferReader` 조합을 통해 Csv file I/O 속도를 향상 시킴
+
+```java
+try (FileInputStream fileInputStream = new FileInputStream(csvFile)) {
+	excelDataJdbcRepository.deleteWithYearMonth(deleteTarget);
+	InputStreamReader inputStreamReader = new InputStreamReader(fileInputStream, "UTF-8");
+	BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
+```
+
+<br/>
+
+- **bulk insert** 후 **DB**내 물리적 파편을 제거하고 효율적인 I/O를 위해 `optimize` 수행
+
+```java
+public void optimization() {
+	jdbcTemplate.update("set GLOBAL innodb_optimize_fulltext_only=ON");
+	jdbcTemplate.query("optimize table excel_data", (RowMapper<String>)(rs, rowNum) -> null);
+	jdbcTemplate.update("set GLOBAL innodb_optimize_fulltext_only=OFF");
+}
+```
+
+<br/><br/>
