@@ -4,16 +4,40 @@
 
 QueryDSL은 자바 코드로 쿼리를 작성할 수 있도록 도와주는 오픈소스 프로젝트입니다. 직접 쿼리를 작성해야하는 JPQL은 컴파일 시점에 잘못된 문법을 잡을 수 없지만, QueryDSL은 컴파일 시점에 문법 오류를 잡을 수 있고, 객체의 Null값에 따른 쿼리를 자동으로 생성해주어 조금 더 객체중심적인 코드를 짤 수 있다고 생각합니다.
 
-### 설정
 ---
-Spring boot 3.0 이상 버전은 QueryDSL 5.0 버전을 사용해야 하기 때문에, 다음 블로그를 참고하여 설정하였습니다.
+
+### 설정
+`spring boot` 버전을 고려하지 않고 QueryDSL을 설정하였다가 한참을 삽질하였습니다.. Spring boot 3.0 이상 버전은 QueryDSL 5.0 버전을 사용해야 하기 때문에, 다음 블로그를 참고하여 설정하였습니다. 
+
 > https://sharplee7.tistory.com/7
-<br>
+```gradle
+    // QueryDSL
+    implementation 'com.querydsl:querydsl-jpa:5.0.0:jakarta'
+    implementation "com.querydsl:querydsl-core:5.0.0"
+    annotationProcessor "com.querydsl:querydsl-apt:${dependencyManagement.importedProperties['querydsl.version']}:jakarta"
+    annotationProcessor "jakarta.annotation:jakarta.annotation-api"
+    annotationProcessor "jakarta.persistence:jakarta.persistence-api"
+```
+
+**Qclass 생성**
+
+QClass는 QueryDSL에서 사용되는 클래스로, 엔티티의 필드와 연관된 메서드를 정의하며, 이를 통해 Querydsl에서 사용할 수 있는 타입 안전한 쿼리를 작성할 수 있습니다.
+**즉, QueryDSL을 사용하기 위해서는 QClass 생성이 필수입니다.**
+Q타입 클래스는 컴파일시 자동으로 생성되므로 버전관리가 되지 않도록 `root/build` 경로로 지정하였습니다.
+![image](/uploads/393841888285ffdae0bef496e3c51f63/image.png)
+
+**Custom Repository 구현**
 
 기존에 JPA를 사용하고 있었기에 Repository 계층에서 JPA Repository와 QueryDSL Repository를 만들면 Service계층에서 2개의 Repository를 주입받아야 한다는 문제가 있습니다. 이는 스프링 공식문서에도 나와있는 방법으로 해결하였습니다. `CustomRepository` 인터페이스를 구현한 `QueryDSL`의 구현체를 JPA Repository에서도 사용할 수 있는 방법입니다.
 > https://docs.spring.io/spring-data/jpa/docs/2.1.3.RELEASE/reference/html/#repositories.custom-implementations
 
 ![스크린샷_2023-02-26_오후_3.48.34](/uploads/4ccfc6b5e1801c9d6c7ce6ad221e29af/스크린샷_2023-02-26_오후_3.48.34.png)
 
+---
 
+### 동적쿼리
+
+**BooleanExpression**
+
+**OrderSpecifier**
 
