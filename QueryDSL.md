@@ -39,5 +39,7 @@ Q타입 클래스는 컴파일시 자동으로 생성되므로 버전관리가 �
 
 **BooleanExpression**
 
+`booleanExpression`과 비교되는 
+
 **OrderSpecifier**
 
