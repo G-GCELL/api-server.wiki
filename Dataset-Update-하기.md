@@ -23,6 +23,7 @@
 데이터셋 업데이트 작업은 크게 **2가지**로 구성됩니다.
 
 1. `TargetDelete` 기존 데이터셋에 존재하는 데이터들 중 **yyyy년 mm월 데이터를 삭제**(`start_date` 기준)
+
 2. `FileLocalte` 반영 대상 **csv**파일을 **Parsing**하여 데이터셋에 추가
 
 <br/>
