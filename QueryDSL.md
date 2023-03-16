@@ -24,6 +24,7 @@ QueryDSL은 자바 코드로 쿼리를 작성할 수 있도록 도와주는 오�
 QClass는 QueryDSL에서 사용되는 클래스로, 엔티티의 필드와 연관된 메서드를 정의하며, 이를 통해 Querydsl에서 사용할 수 있는 타입 안전한 쿼리를 작성할 수 있습니다.
 **즉, QueryDSL을 사용하기 위해서는 QClass 생성이 필수입니다.**
 Q타입 클래스는 컴파일시 자동으로 생성되므로 버전관리가 되지 않도록 `root/build` 경로로 지정하였습니다.
+
 ![image](/uploads/393841888285ffdae0bef496e3c51f63/image.png)
 
 **Custom Repository 구현**
