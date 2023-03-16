@@ -40,7 +40,29 @@ Q타입 클래스는 컴파일시 자동으로 생성되므로 버전관리가 �
 
 **BooleanExpression**
 
-`booleanExpression`과 비교되는 
+`booleanExpression`은 `null`을 반환하더라도 `where`절에서 자동으로 제외가 됩니다. 따라서 조금 더 직관적인 코드를 작성할 수 있고 유지보수에 좋다고 생각합니다. `where`절에 모든 조건이 `null`인 경우 장애가 발생하지만, 조건절에 유저 정보를 꼭 포함시켜야 하는 로직이기에 문제없이 사용할 수 있었습니다.
+
+```java 
+                        // QueryDSL where 절
+			.where(excelInfo.member.eq(member),
+				conditionExcelInfoId(fileListRequestDto.excelInfoIdList(), fileListRequestDto.idCondition()),
+				conditionExcelInfoName(fileListRequestDto.fileName(), fileListRequestDto.nameCondition()),
+				conditionCreatedAt(fileListRequestDto.minCreatedAt(), fileListRequestDto.maxCreatedAt()),
+				conditionStatus(fileListRequestDto.status())
+			)
+```
+
+```java
+	private BooleanExpression conditionExcelInfoId(List<Long> excelInfoId, IdCondition idCondition) {
+		if (excelInfoId == null) {
+			return null;
+		}
+		if (IdCondition.NOT_IN.equals(idCondition)) {
+			return excelInfo.excelInfoId.notIn(excelInfoId);
+		}
+		return excelInfo.excelInfoId.in(excelInfoId);
+	}
+```
 
 **OrderSpecifier**
 
