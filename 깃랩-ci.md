@@ -5,7 +5,7 @@
 
 협업 시 깃랩에 올린 코드를 빌드하고 테스트하는 과정을 자동화하고 MR을 통하여 dev브랜치로 통합되고 최종적으로 main에 머지된 코드들은 gitlab container repository에 이미지를 배포하는 패키징 과정과 배포한 이미지의 컨테이너를 띄우는 배포과정까지 진행할 예정입니다.
 
-![image](/uploads/08cbf80f69d2ab8945ed2c2d7f867d68/image.png)
+![image](/uploads/f17572a1957cd067ce088cae40b08593/image.png)
 
 ---
 
@@ -143,7 +143,7 @@ package:
 
 **SSH**
 
-
+컨테이너 내부에서 SSH통신을 통하여 서버에 접속하여 직접 명령어 혹은 스크립트 파일을 통해 수행하는 방식입니다. 공개키를 받아야 하는 등 과정이 다소 복잡하여 이 방식을 사용하지 않았습니다. 추후에 CICD가 돌아가는 서버와 실제 배포해야 하는 서버가 다르다면 사용할 예정입니다.
 
 **DinD**
 
@@ -151,3 +151,42 @@ package:
 
 **DooD**
 
+소켓 바인딩을 통하여 호스트의 시스템에서 도커를 실행시키는 방법입니다. 현재 단일 호스트에서 돌아가기 때문에 `SSH`를 사용하지 않아도 배포 단계에서 DooD 방법을 통해 쉽게 배포할 수 있습니다.
+
+`DooD` 방식을 사용하기 위해서는 `gitlab runner`의 권한을 부여하고 소켓을 바인딩해야 합니다. 따라서 다음과 같이 설정하였습니다.
+
+```toml
+  [runners.docker]
+    tls_verify = false
+    image = "docker:20.10.23"
+    privileged = true
+    disable_entrypoint_overwrite = false
+    oom_kill_disable = false
+    disable_cache = false
+    volumes = ["/var/run/docker.sock:/var/run/docker.sock", "/cache"]
+    shm_size = 0
+```
+
+하지만 해당 설정은 컨테이너가 호스트 데몬에 대한 권한을 갖게하니 보안에 유의해야합니다.
+
+설정이 끝났으니, 배포 단계 스크립트를 만들어 실행해보겠습니다.
+```yml
+deploy:
+  stage: deploy
+  tags:
+    - weat
+  services:
+    - docker:20.10.23-dind
+  before_script:
+    - docker login 
+  script:
+    - docker ps -a
+    - docker-compose -f $API_DOCKER_COMPOSE down
+    - docker-compose -f $API_DOCKER_COMPOSE up -d 
+    - docker ps -a
+  after_script:
+    - docker logout
+```
+![image](/uploads/029d03733a6d694a763729c4bbfd4cb5/image.png)
+
+배포단계까지 거쳐 모든 단계가 완료되었습니다. 도커로 `CICD 파이프라인`을 구성하며 컨테이너를 더욱 이해할 수 있었고, 팀의 컨벤션을 기준으로 CI를 진행하여 팀의 생산성에 기여하고 CD를 통해 휴먼에러를 방지할 수 있었습니다.
