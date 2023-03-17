@@ -40,7 +40,7 @@ Q타입 클래스는 컴파일시 자동으로 생성되므로 버전관리가 �
 
 **BooleanExpression**
 
-`booleanExpression`은 `null`을 반환하더라도 `where`절에서 자동으로 제외가 됩니다. 따라서 조금 더 직관적인 코드를 작성할 수 있고 유지보수에 좋다고 생각합니다. `where`절에 모든 조건이 `null`인 경우 장애가 발생하지만, 조건절에 유저 정보를 꼭 포함시켜야 하는 로직이기에 문제없이 사용할 수 있었습니다.
+`BooleanExpression`은 `null`을 반환하더라도 `where`절에서 자동으로 제외가 됩니다. 따라서 조금 더 직관적인 코드를 작성할 수 있고 유지보수에 좋다고 생각합니다. `where`절에 모든 조건이 `null`인 경우 장애가 발생하지만, 조건절에 유저 정보를 꼭 포함시켜야 하는 로직이기에 문제없이 사용할 수 있었습니다.
 
 ```java 
                         // QueryDSL where 절
@@ -66,3 +66,26 @@ Q타입 클래스는 컴파일시 자동으로 생성되므로 버전관리가 �
 
 **OrderSpecifier**
 
+`OrderSpecifier`는 QueryDSL에서 동적정렬에 사용되는 클래스인데, 엔티티의 `join`이 많이 들어가면 사용하기 어렵다는 제약이 있습니다.
+하지만, 단일 테이블에서 사용할 것이기 때문에 문제없이 사용하였습니다. `order by`절에는 `null`이 들어갈 수 없으니 주의해야 합니다.
+
+```java
+	private List<OrderSpecifier> excelInfoSort(Pageable pageable) {
+		List<OrderSpecifier> orderSpecifiers = new ArrayList<>();
+		if (!pageable.getSort().isEmpty()) {
+			for (Sort.Order order : pageable.getSort()) {
+				Order direction = order.getDirection().isAscending() ? Order.ASC : Order.DESC;
+				if (order.getProperty().equals("createdAt")) {
+					orderSpecifiers.add(new OrderSpecifier(direction, excelInfo.createdAt));
+				}
+				if (order.getProperty().equals("name")){
+					orderSpecifiers.add(new OrderSpecifier(direction, excelInfo.name))
+				}
+				if (order.getProperty().equals("id")){
+					orderSpecifiers.add(new OrderSpecifier(direction, excelInfo.excelInfoId));
+				}
+			}
+		}
+		return orderSpecifiers;
+	}
+```
