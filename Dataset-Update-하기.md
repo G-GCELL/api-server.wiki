@@ -178,9 +178,9 @@ public void optimization() {
 
 > `excel_data` 테이블은 **innoDB**엔진의 일반 테이블로,
 >
-> **fulltext index**가 없기 때문에 **optimize작업이 online(inplace 알고리즘)방식으로 수행**되기 때문에,
+> **fulltext index**가 없기 때문에 **optimize작업이 online(inplace 알고리즘)방식으로 수행됨**
 >
-> **최초 수행 및 커밋 시점에만 메타데이터에 락**이 걸린다(사용자 조회 불가 이슈가 발생하지 않음)
+> = **최초 수행 및 커밋 시점에만 메타데이터에 락**이 걸린다(사용자 조회 불가 이슈가 발생하지 않음)
 
 
 <br/><br/>
