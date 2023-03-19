@@ -23,8 +23,24 @@
 
 **OSIV**
 
-배포된 `Application.yml`파일에 문법 문제가 있어 `OSIV`설정이 제대로 들어가지 않아 발생한 문제였습니다. 자세한 내용은 토비가 작성한 내용을 참고하시면 됩니다. [OSIV](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/SSE-%EC%97%B0%EA%B2%B0-%EC%8B%9C-DB-Connection-%EA%B3%A0%EA%B0%88-%EB%AC%B8%EC%A0%9C)
+배포된 `Application.yml`파일에 문법 문제가 있어 `OSIV`설정이 제대로 들어가지 않아 발생한 문제였습니다. 자세한 내용은 토비가 작성한 내용을 참고하시면 됩니다. [OSIV](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/SSE-%EC%97%B0%EA%B2%B0-%EC%8B%9C-DB-Connection-%EA%B3%A0%EA%B0%88-%EB%AC%B8%EC%A0%9C) 
+
+해당 문제들을 해결하고 다시 테스트를 진행해본 결과 5초라는 시간이 걸렸음을 확인하였습니다.
 
 ---
+<br>
 
-해당 문제들을 해결하고 
+1분만 2만개의 데이터를 30명의 동시요청을 테스트 해보면서 `GC`가 지나치게 많이 발생하는 것을 확인하였습니다. 
+
+![스크린샷_2023-03-19_오후_10.22.26](/uploads/dc0d70814a55bd03fc14f8f81d341680/스크린샷_2023-03-19_오후_10.22.26.png)
+
+기본 힙 메모리인 256mb는 너무 적은 메모리로 트래픽이 조금만 발생하여 잦은 `GC`를 발생시킨다고 판단하였습니다. 
+
+따라서 힙 메모리 영역을 1gb로 늘리고 `Endo`의 [액셀서버 성능 개선](https://mentoring-gitlab.gabia.com/mentee/mentee_2023.01/team/weat/gcell-api-server/-/wikis/Excel-Server-1%EC%B0%A8-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0)으로 메모리 사용량이 대폭 감소하게 되었습니다. 하지만, 더 이상의 속도증가는 나오지 않았습니다. 
+
+<br>
+마지막으로 `cpu`의 제한을 7코어로 제한하니 2만개 가량의 데이터가 1~2초로 눈에 띄게 줄었습니다. 실제로 대규모 데이터(150만건)와 트래픽을 얼마나 감당할 수 있는지 `Tobi`가 테스트를 진행하였습니다.
+![image](/uploads/82461a17fdc2e8d854eee4d7b233be7d/image.png)
+![image](/uploads/f204dca20d56314fea5536699aa50d3b/image.png)
+
+트래픽이 많이 발생하는 상황에서 호스트의 리소스를 확인해보았습니다. 사용자가 늘어날수록 처리속도가 느려지지만, 결국 모두 처리한것을 확인하였습니다. `cpu`점유율이 높긴하지만, 메모리 사용량이 준수 하였고 무엇보다 `OOM`이 발생하지 않았습니다. 
