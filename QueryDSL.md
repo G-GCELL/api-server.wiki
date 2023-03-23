@@ -101,5 +101,61 @@ Q타입 클래스는 컴파일시 자동으로 생성되므로 버전관리가 �
 
 ![image](/uploads/f443aaac836602c02d95b38519326e99/image.png)
 
-기존의 쿼리의 경우
+기존의 메서드의 경우 다음과 같은 쿼리가 나갑니다.
 
+![image](/uploads/820c1b4fcff499714bcf47c38f0ef709/image.png)
+
+`커버링 인덱스`를 적용해보기에 앞서 기존 쿼리와 커버링 인덱스를 적용한 쿼리의 성능 차이를 측정하기 위해 테스트를 진행하였습니다. 보다 정확한 테스트를 진행해보기 위해 조건에 들어가는 컬럼의 값을 1부터 100까지 10만개의 데이터를 `bulk insert`하였습니다. (총 1천만)
+
+**기존 쿼리**
+```mysql
+   select
+        e1_0.excel_info_id,
+        e1_0.name,
+        e1_0.created_at,
+        e1_0.status 
+    from
+        excel_info e1_0 
+    where
+        e1_0.member_id=2
+    order by
+        e1_0.excel_info_id asc
+        limit 15 offset 2 
+```
+
+**커버링 인덱스 적용 쿼리**
+```mysql
+select e.excel_info_id, name, created_at, status
+from excel_info e
+join (
+   select
+        e1_0.excel_info_id
+    from
+        excel_info e1_0 
+    where
+        e1_0.member_id=2
+    order by
+        e1_0.excel_info_id asc
+        limit 15 offset 2 ) as tmp on tmp.excel_info_id  = e.excel_info_id
+```
+
+
+**explain analyze 분석 결과**
+
+```text
+-> Limit/Offset: 15/2 row(s)  (cost=208146.65 rows=15) (actual time=13.587..13.593 rows=15 loops=1)
+    -> Index lookup on e1_0 using covering_index1 (member_id=2)  (cost=208146.65 rows=196042) (actual time=13.582..13.589 rows=17 loops=1)
+```
+기존 쿼리의 경우, 논클러스터링 인덱스, 클러스터링 인덱스를 통해 데이터 블록에 직접 접근하여 1만 개의 데이터를 읽고 정렬한 뒤 페이징 처리를 합니다.
+<br>
+**explain analyze 분석 결과**
+
+```text
+-> Nested loop inner join  (cost=20206.90 rows=15) (actual time=0.086..0.168 rows=15 loops=1)
+    -> Table scan on tmp  (cost=20186.48..20188.99 rows=15) (actual time=0.065..0.067 rows=15 loops=1)
+        -> Materialize  (cost=20186.30..20186.30 rows=15) (actual time=0.063..0.063 rows=15 loops=1)
+            -> Limit/Offset: 15/2 row(s)  (cost=20184.80 rows=15) (actual time=0.036..0.039 rows=15 loops=1)
+                -> Covering index lookup on e1_0 using covering_index1 (member_id=2)  (cost=20184.80 rows=196042) (actual time=0.034..0.037 rows=17 loops=1)
+    -> Single-row index lookup on e using PRIMARY (excel_info_id=tmp.excel_info_id)  (cost=0.97 rows=1) (actual time=0.007..0.007 rows=1 loops=15)
+```
+커버링 인덱스 쿼리의 경우, 논클러스터링 인덱스, 클러스터링 인덱스를 1만 개의 데이터를 읽고 나온 pk로 조회를 합니다.
