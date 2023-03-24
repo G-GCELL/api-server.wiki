@@ -140,7 +140,7 @@ join (
 ```
 
 
-**explain analyze 분석 결과**
+**기존 쿼리 explain analyze 분석 결과**
 
 ```text
 -> Limit/Offset: 15/2 row(s)  (cost=208146.65 rows=15) (actual time=13.587..13.593 rows=15 loops=1)
@@ -148,7 +148,7 @@ join (
 ```
 기존 쿼리의 경우, 논클러스터링 인덱스, 클러스터링 인덱스를 통해 데이터 블록에 직접 접근하여 1만 개의 데이터를 읽고 정렬한 뒤 페이징 처리를 합니다.
 <br>
-**explain analyze 분석 결과**
+**커버링 인덱스 정용 쿼리 explain analyze 분석 결과**
 
 ```text
 -> Nested loop inner join  (cost=20206.90 rows=15) (actual time=0.086..0.168 rows=15 loops=1)
